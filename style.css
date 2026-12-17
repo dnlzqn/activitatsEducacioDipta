@@ -314,80 +314,34 @@ html, body {
 /* --- LAYOUT MÓVIL --- */
 @media (max-width: 768px) {
 
-#chartContainer {
-  left: 0;
-    top: 50vh;
-  width: 100%;
-  height: 50vh;
-}
+    #map,
+    #chartContainer {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+    }
 
-#centersBlock.collapsed {
-  display: none;
-}
+    #map {
+        top: var(--mobile-cap-height, 190px);
+        height: calc(100dvh - var(--mobile-cap-height, 190px));
+    }
 
-#toggleCenters {
-  cursor: pointer;
-}
+    #chartContainer {
+        top: var(--mobile-cap-height, 190px);
+        height: calc(100dvh - var(--mobile-cap-height, 190px));
+    }
 
-  #map {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 40vh;
-  }
+    .panel.mobile-view-active {
+        background: transparent;
+        pointer-events: none;
+    }
 
-  .panel {
-    position: absolute;
-    bottom: 50vh;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-  }
+    .panel.mobile-view-active .cap {
+        pointer-events: auto;
+    }
 
-
-}
-
-.search-box{
-    margin:.5rem 0;
-}
-
-.search-box input{
-
-    width:100%;
-    height:30px;
-
-    border:none;
-
-    border-radius:30px;
-
-    padding:0 14px;
-
-    background:#e1e1e1;
-
-    color:#0083A9;
-
-    font-size:14px;
-
-    font-family:"Nata Sans",sans-serif;
-
-    outline:none;
-
-    transition:.2s;
-
-}
-
-.search-box input::placeholder{
-
-    color:#0083A9;
-    opacity:.8;
-
-}
-
-.search-box input:focus{
-
-    background:white;
-
-    box-shadow:0 0 0 2px rgba(255,255,255,.5);
-
+    .panel.mobile-view-active .activity-list {
+        display: none;
+    }
 }
