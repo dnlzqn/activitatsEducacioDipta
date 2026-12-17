@@ -9,11 +9,15 @@
 
 function createMap() {
 
-    refs.map = L.map("map").setView(
-        [41.1189, 1.2445],
-        9,
+    refs.map = L.map("map", {
         zoomControl: true
+    }).setView(
+        [41.1189, 1.2445],
+        9
     );
+
+    // Posición de los controles de zoom
+    refs.map.zoomControl.setPosition("bottomright");
 
     L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
