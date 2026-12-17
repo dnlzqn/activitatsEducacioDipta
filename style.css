@@ -197,6 +197,10 @@ html, body {
   font-size: 14px;
   gap: 6px;
   margin-bottom: 6px;
+    position: fixed;
+    bottom: 0;
+    right: 75px;
+    width: 50vw;
 }
 
 .view-switch button {
