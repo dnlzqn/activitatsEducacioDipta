@@ -11,7 +11,8 @@ function createMap() {
 
     refs.map = L.map("map").setView(
         [41.1189, 1.2445],
-        9
+        9,
+        zoomControl: true
     );
 
     L.tileLayer(
