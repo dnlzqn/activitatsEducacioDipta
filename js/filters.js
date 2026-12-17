@@ -26,25 +26,58 @@ const monthNames = {
 // Separa los términos de fecha del resto de la búsqueda
 function parseDateSearch(value) {
 
-    const tokens = normalizeText(value)
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
+    let query = normalizeText(value).trim();
 
     let year = null;
     let month = null;
+    let day = null;
 
+    // DD/MM/YYYY
+    const fullDate = query.match(
+        /\b(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})\b/
+    );
+
+    if (fullDate) {
+        day = Number(fullDate[1]);
+        month = Number(fullDate[2]) - 1;
+        year = Number(fullDate[3]);
+
+        query = query.replace(fullDate[0], " ");
+    }
+
+    // MM/YYYY
+    else {
+        const monthYear = query.match(
+            /\b(\d{1,2})\/((?:19|20)\d{2})\b/
+        );
+
+        if (monthYear) {
+            month = Number(monthYear[1]) - 1;
+            year = Number(monthYear[2]);
+
+            query = query.replace(monthYear[0], " ");
+        }
+    }
+
+    // YYYY
+    if (year === null) {
+        const yearMatch = query.match(/\b(19|20)\d{2}\b/);
+
+        if (yearMatch) {
+            year = Number(yearMatch[0]);
+            query = query.replace(yearMatch[0], " ");
+        }
+    }
+
+    // También admite meses escritos
+    const tokens = query.split(/\s+/).filter(Boolean);
     const remainingTokens = [];
 
     tokens.forEach(token => {
 
-        if (/^(19|20)\d{2}$/.test(token)) {
-            year = Number(token);
-        }
-        else if (monthNames[token] !== undefined) {
+        if (monthNames[token] !== undefined) {
             month = monthNames[token];
-        }
-        else {
+        } else {
             remainingTokens.push(token);
         }
 
@@ -53,6 +86,7 @@ function parseDateSearch(value) {
     return {
         year,
         month,
+        day,
         text: remainingTokens.join(" ")
     };
 }
