@@ -1,25 +1,30 @@
+
 // =====================================================
 // INTERFÍCIE D'USUARI
 // =====================================================
 
 
-// -----------------------------------------------------
-// Elements
-// -----------------------------------------------------
+// =====================================================
+// ELEMENTS
+// =====================================================
 
 const ui = {
 
-    cap: document.querySelector(".cap"),
-    
     panel: document.getElementById("centerPanel"),
+
+    cap: document.querySelector(".cap"),
 
     activityList: document.getElementById("activityList"),
 
     centerSelect: document.getElementById("centerSelect"),
 
-    selectDisplay: document.querySelector("#centerSelect .select-display"),
+    selectDisplay: document.querySelector(
+        "#centerSelect .select-display"
+    ),
 
-    selectOptions: document.querySelectorAll("#centerSelect .select-option"),
+    selectOptions: document.querySelectorAll(
+        "#centerSelect .select-option"
+    ),
 
     btnMap: document.getElementById("viewMap"),
 
@@ -34,39 +39,56 @@ const ui = {
 };
 
 
+// =====================================================
+// CONFIGURACIÓ RESPONSIVE
+// =====================================================
+
+const MOBILE_QUERY = "(max-width: 768px)";
+
+function isMobile() {
+
+    return window.matchMedia(MOBILE_QUERY).matches;
+
+}
+
+// Vista inicial en mòbil
+let currentMobileView = "list";
+
+// Estat inicial del viewport
+let previousIsMobile = isMobile();
 
 
 // =====================================================
 // SELECTOR DE CENTRES
 // =====================================================
 
-function initCenterSelector(){
+function initCenterSelector() {
 
-    ui.selectOptions.forEach(option=>{
+    ui.selectOptions.forEach(option => {
 
         const dot = document.createElement("span");
 
         dot.className = "color-dot";
 
-        dot.style.background =
-
-            getCenterColor(option.dataset.value);
+        dot.style.background = getCenterColor(
+            option.dataset.value
+        );
 
         option.prepend(dot);
 
     });
 
 
-    ui.selectDisplay.addEventListener("click",()=>{
+    ui.selectDisplay.addEventListener("click", () => {
 
         ui.centerSelect.classList.toggle("open");
 
     });
 
 
-    ui.selectOptions.forEach(option=>{
+    ui.selectOptions.forEach(option => {
 
-        option.addEventListener("click",()=>{
+        option.addEventListener("click", () => {
 
             filters.center = option.dataset.value;
 
@@ -79,9 +101,9 @@ function initCenterSelector(){
     });
 
 
-    document.addEventListener("click",event=>{
+    document.addEventListener("click", event => {
 
-        if(!ui.centerSelect.contains(event.target)){
+        if (!ui.centerSelect.contains(event.target)) {
 
             ui.centerSelect.classList.remove("open");
 
@@ -92,18 +114,16 @@ function initCenterSelector(){
 }
 
 
-
-
 // =====================================================
 // ACTUALITZAR SELECTOR
 // =====================================================
 
-function updateCenterSelector(){
+function updateCenterSelector() {
 
     ui.centerSelect.classList.remove("open");
 
 
-    if(filters.center==="all"){
+    if (filters.center === "all") {
 
         ui.selectDisplay.innerHTML = `
 
@@ -137,31 +157,35 @@ function updateCenterSelector(){
 }
 
 
-
-
 // =====================================================
 // LLISTA D'ACTIVITATS
 // =====================================================
 
-function renderActivityList(){
+function renderActivityList() {
 
     ui.activityList.innerHTML = "";
 
-    const activities = sortActivitiesByDate(state.filteredActivities);
+    const activities = sortActivitiesByDate(
+        state.filteredActivities
+    );
 
-    if(activities.length===0){
+
+    if (activities.length === 0) {
 
         ui.activityList.innerHTML = `
+
             <div class="activity-item">
                 No s'han trobat activitats.
             </div>
+
         `;
 
         return;
 
     }
 
-    activities.forEach(activity=>{
+
+    activities.forEach(activity => {
 
         const div = document.createElement("div");
 
@@ -170,16 +194,23 @@ function renderActivityList(){
         div.dataset.id = activity.id || "";
 
         div.innerHTML = `
+
             <strong>${activity.title}</strong>
+
             <span>${activity.place}</span><br>
+
             <span>${activity.date} · ${activity.center}</span>
+
         `;
 
-        div.addEventListener("click",()=>{
+
+        div.addEventListener("click", () => {
 
             document
                 .querySelectorAll(".activity-item.active")
-                .forEach(item=>item.classList.remove("active"));
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
 
             div.classList.add("active");
 
@@ -187,35 +218,43 @@ function renderActivityList(){
 
         });
 
+
         ui.activityList.appendChild(div);
 
     });
 
 }
 
+
 // =====================================================
 // MARCAR ACTIVITAT ACTIVA
 // =====================================================
 
-function setActiveActivity(activity){
+function setActiveActivity(activity) {
 
     document
         .querySelectorAll(".activity-item.active")
-        .forEach(item=>item.classList.remove("active"));
+        .forEach(item => {
+            item.classList.remove("active");
+        });
 
-    const items = ui.activityList.querySelectorAll(".activity-item");
 
-    items.forEach(item=>{
+    const items = ui.activityList.querySelectorAll(
+        ".activity-item"
+    );
 
-        if(item.dataset.id===(activity.id || "")){
+
+    items.forEach(item => {
+
+        if (item.dataset.id === (activity.id || "")) {
 
             item.classList.add("active");
 
             item.scrollIntoView({
 
-                block:"nearest",
+                block: "nearest",
 
-                behavior:"smooth"
+                behavior: "smooth"
 
             });
 
@@ -226,13 +265,6 @@ function setActiveActivity(activity){
 }
 
 
-const MOBILE_QUERY = "(max-width: 768px)";
-
-function isMobile() {
-    return window.matchMedia(MOBILE_QUERY).matches;
-}
-
-
 // =====================================================
 // CANVI DE VISTA
 // =====================================================
@@ -240,52 +272,112 @@ function isMobile() {
 function initViewButtons() {
 
     ui.btnMap.addEventListener("click", showMap);
+
     ui.btnChart.addEventListener("click", showChart);
 
-    window.addEventListener("resize", updateMobileLayout);
 
-    updateMobileLayout();
+    // ESTAT INICIAL
+
+    if (isMobile()) {
+
+        showList();
+
+    } else {
+
+        showMap();
+
+    }
+
+
+    // CANVI DE VIEWPORT
+
+    window.addEventListener("resize", () => {
+
+        const mobile = isMobile();
+
+        // Només actuem quan es travessa el breakpoint
+        if (mobile !== previousIsMobile) {
+
+            previousIsMobile = mobile;
+
+            if (mobile) {
+
+                // En entrar en mòbil, mostrar la llista
+                showList();
+
+            } else {
+
+                // En entrar en escriptori, mostrar el mapa
+                showMap();
+
+            }
+
+        }
+
+        updateMobileLayout();
+
+    });
+
 }
 
+
 // =====================================================
-// ACTUALITZAR LAYOUT
+// ACTUALITZAR LAYOUT MÒBIL
 // =====================================================
 
 function updateMobileLayout() {
 
-    if (isMobile()) {
-
-        document.documentElement.style.setProperty(
-            "--mobile-cap-height",
-            `${ui.cap.offsetHeight}px`
-        );
-
-    } else {
-
-        // En escriptori, el panell sempre mostra la llista
-        ui.panel.classList.remove("mobile-view-active");
+    if (!isMobile()) {
 
         document.documentElement.style.removeProperty(
             "--mobile-cap-height"
         );
+
+        return;
+
+    }
+
+
+    const capHeight = ui.cap.offsetHeight;
+
+    document.documentElement.style.setProperty(
+        "--mobile-cap-height",
+        `${capHeight}px`
+    );
+
+
+    // Recalcular mapa si està visible
+    if (currentMobileView === "map") {
+
+        requestAnimationFrame(() => {
+
+            refs.map.invalidateSize();
+
+        });
+
     }
 
 }
 
 
 // =====================================================
-// MOSTRAR LLISTA (NOMÉS MÒBIL)
+// MOSTRAR LLISTA
 // =====================================================
 
 function showList() {
 
+    currentMobileView = "list";
+
     ui.panel.classList.remove("mobile-view-active");
 
     ui.map.style.display = "none";
+
     ui.chartContainer.style.display = "none";
 
     ui.btnMap.classList.remove("active");
+
     ui.btnChart.classList.remove("active");
+
 }
 
 
@@ -295,15 +387,22 @@ function showList() {
 
 function showMap() {
 
+    // En mòbil, tornar a la llista si el mapa ja està actiu
+    if (
+        isMobile() &&
+        currentMobileView === "map"
+    ) {
+
+        showList();
+
+        return;
+
+    }
+
+
     if (isMobile()) {
 
-        if (
-            ui.panel.classList.contains("mobile-view-active") &&
-            ui.btnMap.classList.contains("active")
-        ) {
-            showList();
-            return;
-        }
+        currentMobileView = "map";
 
         ui.panel.classList.add("mobile-view-active");
 
@@ -313,20 +412,30 @@ function showMap() {
 
     }
 
+
     ui.map.style.display = "block";
+
     ui.chartContainer.style.display = "none";
 
+
     ui.btnMap.classList.add("active");
+
     ui.btnChart.classList.remove("active");
+
 
     if (isMobile()) {
 
         updateMobileLayout();
 
+        // Leaflet ha de recalcular les dimensions
         requestAnimationFrame(() => {
+
             refs.map.invalidateSize();
+
         });
+
     }
+
 }
 
 
@@ -336,15 +445,22 @@ function showMap() {
 
 function showChart() {
 
+    // En mòbil, tornar a la llista si el gràfic ja està actiu
+    if (
+        isMobile() &&
+        currentMobileView === "chart"
+    ) {
+
+        showList();
+
+        return;
+
+    }
+
+
     if (isMobile()) {
 
-        if (
-            ui.panel.classList.contains("mobile-view-active") &&
-            ui.btnChart.classList.contains("active")
-        ) {
-            showList();
-            return;
-        }
+        currentMobileView = "chart";
 
         ui.panel.classList.add("mobile-view-active");
 
@@ -354,28 +470,51 @@ function showChart() {
 
     }
 
+
     ui.map.style.display = "none";
+
     ui.chartContainer.style.display = "block";
 
+
     ui.btnChart.classList.add("active");
+
     ui.btnMap.classList.remove("active");
 
-    if (isMobile()) {
-        updateMobileLayout();
-    }
 
     requestAnimationFrame(() => {
+
         renderChart();
+
     });
+
 }
 
+
+// =====================================================
+// CERCA
+// =====================================================
+
+function initSearch() {
+
+    if (!ui.searchInput) return;
+
+
+    ui.searchInput.addEventListener("input", event => {
+
+        filters.search = event.target.value;
+
+        refreshUI();
+
+    });
+
+}
 
 
 // =====================================================
 // INICIALITZACIÓ
 // =====================================================
 
-function initUI(){
+function initUI() {
 
     initCenterSelector();
 
@@ -384,23 +523,5 @@ function initUI(){
     initViewButtons();
 
     updateCenterSelector();
-
-}
-
-// =====================================================
-// CERCA
-// =====================================================
-
-function initSearch(){
-
-    if(!ui.searchInput) return;
-
-    ui.searchInput.addEventListener("input",(e)=>{
-
-        filters.search = e.target.value;
-
-        refreshUI();
-
-    });
 
 }
