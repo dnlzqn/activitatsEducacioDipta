@@ -4,7 +4,7 @@
 
 
 // =====================================================
-// CERCA PER DATA
+// CERCA PER TEXT I DATA
 // =====================================================
 
 const monthNames = {
@@ -15,18 +15,21 @@ const monthNames = {
     maig: 4, mayo: 4, may: 4,
     juny: 5, junio: 5, jun: 5,
     juliol: 6, julio: 6, jul: 6,
-    agost: 7, agosto: 7, ago: 7, aug: 7,
-    setembre: 8, septiembre: 8, sep: 8, sept: 8,
+    agost: 7, agosto: 7, ago: 7,
+    setembre: 8, septiembre: 8, sep: 8,
     octubre: 9, oct: 9,
     novembre: 10, noviembre: 10, nov: 10,
-    desembre: 11, diciembre: 11, dec: 11, des: 11
+    desembre: 11, diciembre: 11, dec: 11
 };
 
 
-// Detecta si la cerca contiene un mes o un año
+// Separa los términos de fecha del resto de la búsqueda
 function parseDateSearch(value) {
 
-    const tokens = normalizeText(value).trim().split(/\s+/).filter(Boolean);
+    const tokens = normalizeText(value)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
 
     let year = null;
     let month = null;
@@ -36,17 +39,13 @@ function parseDateSearch(value) {
     tokens.forEach(token => {
 
         if (/^(19|20)\d{2}$/.test(token)) {
-
             year = Number(token);
-
-        } else if (monthNames[token] !== undefined) {
-
+        }
+        else if (monthNames[token] !== undefined) {
             month = monthNames[token];
-
-        } else {
-
+        }
+        else {
             remainingTokens.push(token);
-
         }
 
     });
@@ -59,45 +58,109 @@ function parseDateSearch(value) {
 }
 
 
-// Extrae año y mes de la fecha de cada actividad
-function getActivityDateParts(value) {
+// Extrae todas las fechas de la columna date
+function getActivityDates(value) {
 
-    const normalized = normalizeText(String(value || ""));
+    const dateString = String(value || "");
 
-    const yearMatch = normalized.match(/\b(19|20)\d{2}\b/);
+    const matches = dateString.match(
+        /\b(?:\d{1,2}[/-]\d{1,2}[/-](?:19|20)\d{2}|(?:19|20)\d{2}-\d{1,2}-\d{1,2})\b/g
+    ) || [];
 
-    const tokens = normalized.split(/[^a-z0-9]+/);
+    return matches.map(date => {
 
-    let month = null;
+        let year, month;
 
-    for (const token of tokens) {
-
-        if (monthNames[token] !== undefined) {
-            month = monthNames[token];
-            break;
+        if (/^\d{4}-/.test(date)) {
+            const parts = date.split("-");
+            year = Number(parts[0]);
+            month = Number(parts[1]) - 1;
+        } else {
+            const parts = date.split(/[/-]/);
+            year = Number(parts[2]);
+            month = Number(parts[1]) - 1;
         }
 
-    }
+        return { year, month };
 
-    // También admite fechas ISO: 2025-03-21
-    if (month === null) {
+    });
+}
 
-        const isoMatch = normalized.match(/\b(?:19|20)\d{2}[-/](\d{1,2})/);
 
-        if (isoMatch) {
-            const numericMonth = Number(isoMatch[1]);
+// =====================================================
+// APLICA TOTS ELS FILTRES
+// =====================================================
 
-            if (numericMonth >= 1 && numericMonth <= 12) {
-                month = numericMonth - 1;
+function applyFilters() {
+
+    const dateSearch = parseDateSearch(filters.search);
+
+    state.filteredActivities = state.activities.filter(activity => {
+
+        // CENTRE
+        if (
+            filters.center !== "all" &&
+            activity.center !== filters.center
+        ) {
+            return false;
+        }
+
+        // DATES DE L'ACTIVITAT
+        const activityDates = getActivityDates(activity.date);
+
+        // Any escrit al cercador
+        if (dateSearch.year !== null) {
+
+            const matchesYear = activityDates.some(
+                date => date.year === dateSearch.year
+            );
+
+            if (!matchesYear) return false;
+        }
+
+        // Mes escrit al cercador
+        if (dateSearch.month !== null) {
+
+            const matchesMonth = activityDates.some(
+                date => date.month === dateSearch.month
+            );
+
+            if (!matchesMonth) return false;
+        }
+
+        // FILTRES DE DATA INDEPENDENTS
+        if (filters.year != null && filters.year !== "") {
+
+            if (!activityDates.some(
+                date => date.year === Number(filters.year)
+            )) return false;
+        }
+
+        if (filters.month != null && filters.month !== "") {
+
+            if (!activityDates.some(
+                date => date.month === Number(filters.month)
+            )) return false;
+        }
+
+        // CERCA EN LES COLUMNES DEL CSV
+        if (dateSearch.text) {
+
+            const haystack = normalizeText([
+                activity.title,
+                activity.place,
+                activity.poblacio,
+                activity.center,
+                activity.date
+            ].join(" "));
+
+            if (!haystack.includes(dateSearch.text)) {
+                return false;
             }
         }
 
-    }
-
-    return {
-        year: yearMatch ? Number(yearMatch[0]) : null,
-        month
-    };
+        return true;
+    });
 }
 
 
