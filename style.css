@@ -1,236 +1,218 @@
-:root{
-    --panel-width:360px;
-    --color-primary:#0083A9;
-    --color-panel:#e1e1e1;
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+    --panel-width: 360px;
+    --color-primary: #0083A9;
+    --color-panel: #e1e1e1;
+    --mobile-cap-height: 190px;
 }
+
+
+/* =====================================================
+   RESET
+===================================================== */
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html, body {
-  margin: 0;
-  height: 100%;
-  font-family: "Nata Sans", sans-serif;
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: "Nata Sans", sans-serif;
 }
+
+main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MAPA
+===================================================== */
 
 #map {
-  width: 100%;
-  height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
 }
 
-#chartView {
-  position: absolute;
-  top: 0;
-  width: calc(100% - 360px);
-  height: 100vh;
-  background: white;
-}
+
+/* =====================================================
+   CONTENIDOR DEL GRÀFIC
+===================================================== */
 
 #chartContainer {
-  display: none;
-  position: absolute;
-  top: 0;
-  left:var(--panel-width);
-  width:calc(100% - var(--panel-width));
-  height: 100vh;
+    display: none;
+    position: absolute;
+    top: 0;
+    left: var(--panel-width);
+    width: calc(100% - var(--panel-width));
+    height: 100vh;
+    background: white;
+    z-index: 1;
 }
 
 #chartView {
-  width: 100%;
-  height: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
+
+
+/* =====================================================
+   CLUSTERS
+===================================================== */
 
 .marker-cluster-small,
 .marker-cluster-medium,
 .marker-cluster-large {
-  background-color: rgba(0, 102, 204, 0.6);
+    background-color: rgba(0, 102, 204, 0.6);
 }
 
 .marker-cluster-small div,
 .marker-cluster-medium div,
 .marker-cluster-large div {
-  background-color: rgba(0, 102, 204, 0.9);
-  color: white;
-  font-weight: bold;
+    background-color: rgba(0, 102, 204, 0.9);
+    color: white;
+    font-weight: bold;
 }
+
+
+/* =====================================================
+   MARCADORS PERSONALITZATS
+===================================================== */
 
 .custom-marker div {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 4px rgba(0,0,0,0.4);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }
+
+
+/* =====================================================
+   PANEL
+===================================================== */
 
 .panel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width:var(--panel-width);
-  height: 100vh;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  z-index: 2000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--panel-width);
+    height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 2000;
 }
 
+
+/* =====================================================
+   CAPÇALERA
+===================================================== */
+
 .cap {
-  background: #0083A9;
-  padding: 10px;
-  color: #e1e1e1;
+    background: var(--color-primary);
+    padding: 10px;
+    color: var(--color-panel);
+    flex-shrink: 0;
 }
 
 .cap svg {
-  fill: #ffffff;
-  height: 31px;
-  margin: .3rem;
-  align-self: flex-start;
-}
-
-/* bloque superior */
-.panel > div:first-of-type {
-  flex-shrink: 0;
-}
-
-/* lista actividades */
-.activity-list {
-  margin-top: 0;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  padding: 0 0.1rem 0.75rem 0.75rem;
-}
-
-#activityList {
-  flex: 1;
-  overflow-y: auto;
+    fill: #ffffff;
+    height: 31px;
+    margin: .3rem;
+    align-self: flex-start;
 }
 
 .panel h2 {
-  margin: 1.2em 0 .5em 0.2em;
-  font-size: 18px;
-  color: white;
-    text-transform: upperscale;
-    font-weight: 400;
+    margin: .2em 0 .5em 0.2em;
+    font-size: 18px;
+    color: white;
 }
-
 
 .panel h3 {
-  font-size: 14px;
-  display: inline-block;
-  margin: 0;
+    font-size: 14px;
+    display: inline-block;
+    margin: 0;
 }
-
-
 
 .panel label {
-  display: block;
-  margin: 6px 0;
-  font-size: 13px;
+    display: block;
+    margin: 6px 0;
+    font-size: 13px;
 }
 
 
-.center-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 6px 0;
-  font-size: 13px;
-  cursor: pointer;
+/* =====================================================
+   LLISTA D'ACTIVITATS
+===================================================== */
+
+.activity-list {
+    margin-top: .3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 0.2rem 0.75rem;
 }
 
-.center-count {
-  margin-left: auto;
-  font-size: 12px;
-  opacity: 0.7;
-}
-
-.color-box {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  border: 1px solid rgba(0,0,0,0.2);
-  flex-shrink: 0;
+#activityList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .activity-item {
-  font-size: 12px;
-  padding: 6px 0;
-  border-bottom: 1px solid #eee;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.15s ease;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease;
 }
 
 .activity-item strong {
-  display: block;
-  font-size: 12px;
-    text-transform: uppercase;
-    font-weight: 650;
+    display: block;
+    font-size: 12px;
 }
 
 .activity-item span {
-  opacity: 0.7;
+    opacity: 0.7;
 }
 
 .activity-item:hover {
-  background: #f2f2f2;
+    background: #f2f2f2;
 }
 
 .activity-item.active {
-  background: #eaeaea;
+    background: #eaeaea;
 }
+
+
+/* =====================================================
+   SELECTOR DE CENTRES
+===================================================== */
 
 .custom-select {
-  position: relative;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.view-switch {
-  display: flex;
-  font-size: 14px;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.view-switch button {
-  flex: 1;
-  background: #e1e1e1;
-  color: #0083a9;
-  border-radius: 26px;
-  padding: .3rem;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
-  font-family: "Nata Sans", sans-serif;
-  font-weight: 600;
-  height: 30px;
-  border: none;
-}
-
-.view-switch button:hover {
-  background: #c7c3c3
-}
-
-.view-switch button.active {
-  background: #0083A9;
-  color: #e1e1e1;
-  position: relative;
-  border: 2px solid #e1e1e1;
-}
-
-.view-switch button.active::before {
-  content: "✓";
-  position: absolute;
-  left: 8px;
-  font-weight: bold;
+    position: relative;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .select-display {
@@ -246,91 +228,276 @@ html, body {
 }
 
 .select-display::after {
-  content: "▾";
-  font-size: 12px;
-  opacity: 0.6;
+    content: "▾";
+    font-size: 12px;
+    opacity: 0.6;
 }
 
 .select-display:hover {
-  background: #c7c3c3;
+    background: #c7c3c3;
 }
 
 .select-options {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  background: #efefef;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-  display: none;
-  z-index: 2000;
-  border-radius: 16px;
-  color: #0083a9;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #efefef;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    z-index: 2000;
+    border-radius: 16px;
+    color: #0083a9;
 }
 
 .custom-select.open .select-options {
-  display: block;
+    display: block;
 }
 
 .select-option {
-  padding: 8px 10px;
-  cursor: pointer;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
 }
 
 .select-option:hover {
-  background: #bfbfbf;
+    background: #bfbfbf;
 }
 
-.select-option{
-    display:flex;
-    align-items:center;
-    gap:.75rem;
+.color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 10px;
 }
 
-.color-dot{
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    flex:0 0 10px;
+.center-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 13px;
+    cursor: pointer;
 }
 
+.center-count {
+    margin-left: auto;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.color-box {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   BOTONS MAPA / GRÀFIC
+===================================================== */
+
+.view-switch {
+    display: flex;
+    font-size: 14px;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.view-switch button {
+    flex: 1;
+    background: #e1e1e1;
+    color: #0083a9;
+    border-radius: 26px;
+    padding: .3rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-family: "Nata Sans", sans-serif;
+    font-weight: 600;
+    height: 30px;
+    border: none;
+}
+
+.view-switch button:hover {
+    background: #c7c3c3;
+}
+
+.view-switch button.active {
+    background: #0083A9;
+    color: #e1e1e1;
+    position: relative;
+    border: 2px solid #e1e1e1;
+}
+
+.view-switch button.active::before {
+    content: "✓";
+    position: absolute;
+    left: 8px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   CERCA
+===================================================== */
+
+.search-box {
+    margin: .5rem 0;
+}
+
+.search-box input {
+    width: 100%;
+    height: 30px;
+    border: none;
+    border-radius: 30px;
+    padding: 0 14px;
+    background: #e1e1e1;
+    color: #0083A9;
+    font-size: 14px;
+    font-family: "Nata Sans", sans-serif;
+    outline: none;
+    transition: .2s;
+}
+
+.search-box input::placeholder {
+    color: #0083A9;
+    opacity: .8;
+}
+
+.search-box input:focus {
+    background: white;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .5);
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
 
 #loading {
-  position: absolute;
-  inset: 0;
-  background: #ffffff73;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  z-index: 1000;
-  font-family: "Nata Sans", sans-serif;
+    position: absolute;
+    inset: 0;
+    background: #ffffff73;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    z-index: 1000;
+    font-family: "Nata Sans", sans-serif;
 }
 
 
+/* =====================================================
+   LEAFLET
+===================================================== */
+
+/* No ocultar los controles de Leaflet */
+
+.leaflet-control-container {
+    display: block;
+}
+
+.leaflet-control-attribution {
+    display: block;
+    font-size: 9px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 5px;
+}
+
+
+/* =====================================================
+   LAYOUT MÒBIL
+===================================================== */
 
 
 /* --- LAYOUT MÓVIL --- */
+
 @media (max-width: 768px) {
 
-    #map,
-    #chartContainer {
+    #centerPanel.panel {
         position: absolute;
+        inset: 0;
         left: 0;
         width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        z-index: 2000;
+    }
+
+    /* Capçalera */
+
+    .panel .cap {
+        position: relative;
+        flex-shrink: 0;
+        width: 100%;
+        z-index: 3;
+    }
+
+    /* Llista */
+
+    .activity-list {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #activityList {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* Mapa */
+
+    #map {
+        position: absolute;
+        top: var(--mobile-cap-height, 190px);
+        left: 0;
+        width: 100%;
+        height: calc(100dvh - var(--mobile-cap-height, 190px));
         z-index: 1;
     }
 
-    #map {
-        top: var(--mobile-cap-height, 190px);
-        height: calc(100dvh - var(--mobile-cap-height, 190px));
-    }
+    /* Gràfic */
 
     #chartContainer {
+        position: absolute;
         top: var(--mobile-cap-height, 190px);
+        left: 0;
+        width: 100%;
         height: calc(100dvh - var(--mobile-cap-height, 190px));
+        z-index: 1;
+        background: white;
     }
+
+    #chartView {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* Centres */
+
+    #centersBlock.collapsed {
+        display: none;
+    }
+
+    #toggleCenters {
+        cursor: pointer;
+    }
+
+    /* Quan mapa o gràfic estan actius */
 
     .panel.mobile-view-active {
         background: transparent;
@@ -344,4 +511,6 @@ html, body {
     .panel.mobile-view-active .activity-list {
         display: none;
     }
+
 }
+
