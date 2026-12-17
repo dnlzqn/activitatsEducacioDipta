@@ -113,6 +113,8 @@ html, body {
   margin: 1.2em 0 .5em 0.2em;
   font-size: 18px;
   color: white;
+    text-transform: upperscale;
+    font-weight: 400;
 }
 
 
