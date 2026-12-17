@@ -26,7 +26,8 @@ const monthNames = {
 // Separa los términos de fecha del resto de la búsqueda
 function parseDateSearch(value) {
 
-    let query = normalizeText(value).trim();
+    // Conservamos el texto original para detectar las barras
+    let query = String(value || "").trim();
 
     let year = null;
     let month = null;
@@ -59,6 +60,9 @@ function parseDateSearch(value) {
         }
     }
 
+    // Normalizamos solamente el texto que queda
+    query = normalizeText(query);
+
     // YYYY
     if (year === null) {
         const yearMatch = query.match(/\b(19|20)\d{2}\b/);
@@ -69,18 +73,16 @@ function parseDateSearch(value) {
         }
     }
 
-    // También admite meses escritos
+    // Mes escrito
     const tokens = query.split(/\s+/).filter(Boolean);
     const remainingTokens = [];
 
     tokens.forEach(token => {
-
         if (monthNames[token] !== undefined) {
             month = monthNames[token];
         } else {
             remainingTokens.push(token);
         }
-
     });
 
     return {
