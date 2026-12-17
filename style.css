@@ -155,12 +155,6 @@ html, body {
   flex-shrink: 0;
 }
 
-.leaflet-control-container{
-  display: none;
-}
-
-
-
 .activity-item {
   font-size: 12px;
   padding: 6px 0;
