@@ -128,6 +128,7 @@ function getActivityDates(value) {
 // APLICA TOTS ELS FILTRES
 // =====================================================
 
+
 function applyFilters() {
 
     const dateSearch = parseDateSearch(filters.search);
@@ -142,60 +143,61 @@ function applyFilters() {
             return false;
         }
 
-        // DATES DE L'ACTIVITAT
+        // DATES
         const activityDates = getActivityDates(activity.date);
 
-        // Any escrit al cercador
-        if (dateSearch.year !== null) {
+        const hasDateFilter =
+            dateSearch.year !== null ||
+            dateSearch.month !== null ||
+            dateSearch.day !== null ||
+            (filters.year != null && filters.year !== "") ||
+            (filters.month != null && filters.month !== "");
 
-            const matchesYear = activityDates.some(
-                date => date.year === dateSearch.year
-            );
+        if (hasDateFilter) {
 
-            if (!matchesYear) return false;
+            const matchesDate = activityDates.some(date => {
+
+                if (
+                    dateSearch.year !== null &&
+                    date.year !== dateSearch.year
+                ) return false;
+
+                if (
+                    dateSearch.month !== null &&
+                    date.month !== dateSearch.month
+                ) return false;
+
+                if (
+                    dateSearch.day !== null &&
+                    date.day !== dateSearch.day
+                ) return false;
+
+                if (
+                    filters.year != null &&
+                    filters.year !== "" &&
+                    date.year !== Number(filters.year)
+                ) return false;
+
+                if (
+                    filters.month != null &&
+                    filters.month !== "" &&
+                    date.month !== Number(filters.month)
+                ) return false;
+
+                return true;
+            });
+
+            if (!matchesDate) return false;
         }
 
-        // Mes escrit al cercador
-        if (dateSearch.month !== null) {
-
-            const matchesMonth = activityDates.some(
-                date => date.month === dateSearch.month
-            );
-
-            if (!matchesMonth) return false;
-        }
-
-        // FILTRES DE DATA INDEPENDENTS
-        // ANY
-if (dateSearch.year !== null) {
-    if (!activityDates.some(date => date.year === dateSearch.year)) {
-        return false;
-    }
-}
-
-// MES
-if (dateSearch.month !== null) {
-    if (!activityDates.some(date => date.month === dateSearch.month)) {
-        return false;
-    }
-}
-
-// DIA
-if (dateSearch.day !== null) {
-    if (!activityDates.some(date => date.day === dateSearch.day)) {
-        return false;
-    }
-}
-
-        // CERCA EN LES COLUMNES DEL CSV
+        // CERCA TEXTUAL
         if (dateSearch.text) {
 
             const haystack = normalizeText([
                 activity.title,
                 activity.place,
                 activity.poblacio,
-                activity.center,
-                activity.date
+                activity.center
             ].join(" "));
 
             if (!haystack.includes(dateSearch.text)) {
