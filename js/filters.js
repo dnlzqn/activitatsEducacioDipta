@@ -103,23 +103,24 @@ function getActivityDates(value) {
 
     return matches.map(date => {
 
-        let year, month;
+        let year, month, day;
 
         if (/^\d{4}-/.test(date)) {
             const parts = date.split("-");
             year = Number(parts[0]);
             month = Number(parts[1]) - 1;
+            day = Number(parts[2]);
         } else {
             const parts = date.split(/[/-]/);
-            year = Number(parts[2]);
+            day = Number(parts[0]);
             month = Number(parts[1]) - 1;
+            year = Number(parts[2]);
         }
 
-        return { year, month };
+        return { day, month, year };
 
     });
 }
-
 
 // =====================================================
 // APLICA TOTS ELS FILTRES
@@ -163,19 +164,26 @@ function applyFilters() {
         }
 
         // FILTRES DE DATA INDEPENDENTS
-        if (filters.year != null && filters.year !== "") {
+        // ANY
+if (dateSearch.year !== null) {
+    if (!activityDates.some(date => date.year === dateSearch.year)) {
+        return false;
+    }
+}
 
-            if (!activityDates.some(
-                date => date.year === Number(filters.year)
-            )) return false;
-        }
+// MES
+if (dateSearch.month !== null) {
+    if (!activityDates.some(date => date.month === dateSearch.month)) {
+        return false;
+    }
+}
 
-        if (filters.month != null && filters.month !== "") {
-
-            if (!activityDates.some(
-                date => date.month === Number(filters.month)
-            )) return false;
-        }
+// DIA
+if (dateSearch.day !== null) {
+    if (!activityDates.some(date => date.day === dateSearch.day)) {
+        return false;
+    }
+}
 
         // CERCA EN LES COLUMNES DEL CSV
         if (dateSearch.text) {
