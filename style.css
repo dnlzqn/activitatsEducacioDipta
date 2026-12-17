@@ -169,6 +169,8 @@ html, body {
 .activity-item strong {
   display: block;
   font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 650;
 }
 
 .activity-item span {
