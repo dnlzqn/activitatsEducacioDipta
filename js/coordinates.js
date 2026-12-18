@@ -56,8 +56,13 @@ const placeCoordinates = {
   // Vila-seca
   // --------------------------------------------------
 
-  "Conservatori de Vila-seca": [41.11184232865564, 1.1412671953439715],
-  "Auditori Josep Carreras a Vila-seca": [41.11184232865564, 1.1412671953439715],
+  "Vila-seca": [41.11184232865564, 1.1412671953439715],
+
+"Conservatori de Vila-seca": [41.11184232865564, 1.1412671953439715],
+
+"Auditori Josep Carreras": [41.11184232865564, 1.1412671953439715],
+
+"Auditori Josep Carreras a Vila-seca": [41.11184232865564, 1.1412671953439715],
 
   // --------------------------------------------------
   // Barcelona
